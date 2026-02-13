@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Encryption Tool</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #1e1e2f;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+        input, textarea {
+            width: 80%;
+            padding: 10px;
+            margin: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .encrypt { background-color: green; color: white; }
+        .decrypt { background-color: blue; color: white; }
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: yellow;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🔐 Simple Message Encryption Tool</h1>
+
+    <textarea id="message" placeholder="Enter your message here"></textarea><br>
+    <input type="number" id="shift" placeholder="Enter shift key (e.g. 3)"><br>
+
+    <button class="encrypt" onclick="encrypt()">Encrypt</button>
+    <button class="decrypt" onclick="decrypt()">Decrypt</button>
+
+    <div class="result">
+        <p><strong>Output:</strong></p>
+        <p id="output"></p>
+    </div>
+
+<script>
+function encrypt() {
+    let text = document.getElementById("message").value;
+    let shift = parseInt(document.getElementById("shift").value);
+    let result = "";
+
+    for (let i = 0; i < text.length; i++) {
+        let char = text[i];
+
+        if (char.match(/[a-z]/i)) {
+            let code = text.charCodeAt(i);
+
+            if (code >= 65 && code <= 90) {
+                char = String.fromCharCode(((code - 65 + shift) % 26) + 65);
+            } 
+            else if (code >= 97 && code <= 122) {
+                char = String.fromCharCode(((code - 97 + shift) % 26) + 97);
+            }
+        }
+
+        result += char;
+    }
+
+    document.getElementById("output").innerText = result;
+}
+
+function decrypt() {
+    let text = document.getElementById("message").value;
+    let shift = parseInt(document.getElementById("shift").value);
+    let result = "";
+
+    for (let i = 0; i < text.length; i++) {
+        let char = text[i];
+
+        if (char.match(/[a-z]/i)) {
+            let code = text.charCodeAt(i);
+
+            if (code >= 65 && code <= 90) {
+                char = String.fromCharCode(((code - 65 - shift + 26) % 26) + 65);
+            } 
+            else if (code >= 97 && code <= 122) {
+                char = String.fromCharCode(((code - 97 - shift + 26) % 26) + 97);
+            }
+        }
+
+        result += char;
+    }
+
+    document.getElementById("output").innerText = result;
+}
+</script>
+
+</body>
+</html>
